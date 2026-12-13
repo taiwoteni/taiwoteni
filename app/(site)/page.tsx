@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import HomeEffects from "@/components/site/HomeEffects";
 import { ArrowExternal, ArrowRight, LockKeyhole } from "@/components/Svg";
+import { StackGlyphIcon, StackNetwork } from "@/components/site/StackGlyphs";
 import { EDUCATION, EXPERIENCE, ORGS, STACK, /* TESTIMONIALS, */ WALKTHROUGHS, WORK, type WorkCard } from "@/lib/home";
 import { JsonLd, homeJsonLd } from "@/lib/seo";
 import { CONTACT_EMAIL, CONTACT_TOPICS, LINKEDIN_URL } from "@/lib/site";
@@ -32,6 +33,7 @@ export default function HomePage() {
             <a href="#walkthrough">Demos</a>
             <a href="#experience">Experience</a>
             <a href="#about">About</a>
+            <a href="#mission">Mission</a>
             <a href="/resume">Résumé</a>
             <a href="#contact" className="cta">
               Let&apos;s talk →
@@ -342,21 +344,63 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="mission">
+        <div className="wrap">
+          <div className="lbl rv">05 — Mission &amp; Vision</div>
+          <div className="mv">
+            <div className="mv-body rv">
+              <h2 className="mv-k">Mission</h2>
+              <p className="mv-mission">
+                To <em>transform lives</em> and empower businesses through cutting-edge solutions that drive growth,
+                innovation, efficiency and global competitiveness.
+              </p>
+              <div className="mv-rule" aria-hidden="true"></div>
+              <h2 className="mv-k">Vision</h2>
+              <p className="mv-vision">
+                An Africa that builds the technology the world runs on, and businesses everywhere that compete on what
+                they make, not where they started.
+              </p>
+            </div>
+            <div className="rv">
+              <div className="pf mv-pf">
+                <img
+                  src="/assets/teni-charcoal.jpg"
+                  alt="Charcoal drawing of Teninlanimi (Teni) Taiwo, chin resting on one fist, with a red glow behind"
+                />
+                <div className="cap">Teni Taiwo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="stack">
         <div className="wrap">
-          <div className="lbl rv">05 — Stack</div>
-          <h2 className="sh rv">The toolkit behind the work.</h2>
-          <div className="stack stg">
+          <div className="lbl rv">06 — Stack</div>
+          <div className="sk-head rv">
+            <h2 className="sh">The toolkit behind the work.</h2>
+            <span className="sk-key">
+              <i></i>Daily drivers
+            </span>
+          </div>
+          <div className="sk stg">
             {STACK.map((c) => (
-              <div className="card" key={c.h4}>
-                <h4>{c.h4}</h4>
-                <div className="chips">
-                  {c.chips.map((chip) => (
-                    <span className="chip" key={chip}>
-                      {chip}
-                    </span>
-                  ))}
+              <div className={c.size ? `sk-card ${c.size}` : "sk-card"} key={c.h4}>
+                <div className="sk-main">
+                  <div className="sk-g">
+                    <StackGlyphIcon g={c.g} />
+                  </div>
+                  <h3>{c.h4}</h3>
+                  <p>{c.d}</p>
+                  <ul className="chips">
+                    {c.chips.map((chip) => (
+                      <li className={c.core.includes(chip) ? "chip core" : "chip"} key={chip}>
+                        {chip}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
+                {c.size === "full" ? <StackNetwork /> : null}
               </div>
             ))}
           </div>
@@ -365,7 +409,7 @@ export default function HomePage() {
 
       <section id="education">
         <div className="wrap">
-          <div className="lbl rv">06 — Education</div>
+          <div className="lbl rv">07 — Education</div>
           <h2 className="sh rv">Building the foundation, deliberately.</h2>
           <div className="edu stg">
             {EDUCATION.map((e) => (
@@ -381,10 +425,10 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials hidden until real quotes come in. To restore: uncomment this block, re-add
-          TESTIMONIALS to the @/lib/home import, and set Contact back to "08".
+          TESTIMONIALS to the @/lib/home import, and set Contact back to "09".
       <section id="testimonials">
         <div className="wrap">
-          <div className="lbl rv">07 — Testimonials</div>
+          <div className="lbl rv">08 — Testimonials</div>
           <h2 className="sh rv">Words from the people I&apos;ve built alongside.</h2>
           <p className="ssub rv">
             Placeholders below, marked as samples. <b>Send me the real quotes and I&apos;ll swap them in</b>; the slider
@@ -468,7 +512,7 @@ export default function HomePage() {
 
       <section id="contact">
         <div className="wrap">
-          <div className="lbl rv">07 — Contact</div>
+          <div className="lbl rv">08 — Contact</div>
           <div className="cg">
             <div className="rv">
               <h2>

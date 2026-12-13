@@ -508,15 +508,22 @@ export const EXPERIENCE: Job[] = [
 /* Stack, education, marquee, testimonials                              */
 /* ------------------------------------------------------------------ */
 
-export const STACK: { h4: string; chips: string[] }[] = [
+export type StackGlyph = "arch" | "mobile" | "web" | "data" | "cloud" | "ai";
+
+/** `core` marks the daily drivers (shown with a red dot); `size` sets the card's span in the bento grid. */
+export const STACK: { h4: string; d: string; g: StackGlyph; chips: string[]; core: string[]; size?: "lg" | "full" }[] = [
   {
     h4: "Architecture & Leadership",
+    d: "Designing the system, then leading the team that builds it.",
+    g: "arch",
     chips: ["Solutions architecture", "System design", "Microservices", "Technical leadership", "Product management"],
+    core: ["Solutions architecture"],
   },
-  { h4: "Mobile", chips: ["Flutter", "Dart", "React Native", "Android", "iOS", "Riverpod", "Bloc", "Firebase"] },
-  { h4: "Frontend", chips: ["Next.js 14", "React 18", "TypeScript", "Tailwind", "shadcn/ui · Radix", "Redux"] },
   {
     h4: "Backend & Data",
+    d: "Services, APIs and the data underneath them.",
+    g: "data",
+    size: "lg",
     chips: [
       "Spring Boot",
       "Java",
@@ -532,14 +539,36 @@ export const STACK: { h4: string; chips: string[] }[] = [
       "JWT · jose",
       "Zod",
     ],
+    core: ["Spring Boot", "Node.js 20", "Express"],
+  },
+  {
+    h4: "Mobile",
+    d: "Android and iOS apps, mostly in Flutter.",
+    g: "mobile",
+    chips: ["Flutter", "Dart", "React Native", "Android", "iOS", "Riverpod", "Bloc", "Firebase"],
+    core: ["Flutter"],
+  },
+  {
+    h4: "Frontend",
+    d: "Product interfaces and marketing sites.",
+    g: "web",
+    chips: ["Next.js 14", "React 18", "TypeScript", "Tailwind", "shadcn/ui · Radix", "Redux"],
+    core: ["Next.js 14"],
   },
   {
     h4: "Cloud & DevOps",
+    d: "Getting it shipped, and keeping it up.",
+    g: "cloud",
     chips: ["GCP", "AWS EC2", "Kubernetes", "Docker", "Compose", "GitHub Actions", "Vercel", "Testing", "Git"],
+    core: ["GCP", "AWS EC2", "Docker"],
   },
   {
     h4: "AI",
+    d: "Models wired into real products: agents, voice and documents.",
+    g: "ai",
+    size: "full",
     chips: ["Claude API", "AWS Bedrock", "LLM integration", "Conversational AI", "Speech-to-text", "OCR pipelines"],
+    core: ["Claude API", "AWS Bedrock", "LLM integration"],
   },
 ];
 
@@ -562,7 +591,7 @@ export const EDUCATION: { w: string; h4: string; d: string; n?: string }[] = [
 
 /** [slug, name, ext, height, href?] — mirrors the org list in site.js. No href: the logo isn't a link. */
 export const ORGS: [string, string, string, number, string?][] = [
-  ["softcom", "Softcom", "png", 27, "https://softcom.ng"],
+  ["softcom", "Softcom", "png", 27, "https://www.softcom.xyz"],
   ["troco", "Troco", "png", 25, "https://www.troco.ng"],
   ["orems", "Orems Cybernetics", "png", 26],
   ["bloom", "Bloom", "svg", 28],
