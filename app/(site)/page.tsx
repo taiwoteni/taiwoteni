@@ -364,8 +364,8 @@ export default function HomePage() {
             <div className="rv">
               <div className="pf mv-pf">
                 <img
-                  src="/assets/teni-charcoal.jpg"
-                  alt="Charcoal drawing of Teninlanimi (Teni) Taiwo, chin resting on one fist, with a red glow behind"
+                  src="/assets/teni-arcane.jpg"
+                  alt="Painted portrait of Teninlanimi (Teni) Taiwo, hands clasped, against a dark red background"
                 />
                 <div className="cap">Teni Taiwo</div>
               </div>

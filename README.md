@@ -35,7 +35,7 @@ A few of the products I've built or led. **Troco** is where I learned to build f
 </p>
 <p>
   <a href="https://www.teninlanimi.xyz/work/khove"><img src=".github/assets/card-khove.png" width="49%" alt="Khove: AI-native workspace for GitHub, Calendar and Jira. Founder."></a>
-  <img src=".github/assets/card-softcom.png" width="49%" alt="Softcom: national-scale public-sector systems. Solutions Architect. Under NDA.">
+  <a href="https://www.softcom.xyz"><img src=".github/assets/card-softcom.png" width="49%" alt="Softcom: national-scale public-sector systems. Solutions Architect. Under NDA."></a>
 </p>
 <p>
   <a href="https://www.teninlanimi.xyz/work/orems"><img src=".github/assets/card-orems.png" width="49%" alt="Orems: mobile commerce and escrow. Lead / Founding Engineer. Zero to launch."></a>
