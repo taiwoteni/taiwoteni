@@ -195,6 +195,11 @@ export const CASES: Record<string, CaseStudy> = {
             ],
           },
           {
+            kind: "gallery",
+            label: "Marketing site",
+            shots: [{ src: "/troco/web-landing.png", alt: "Troco marketing site — landing page", wide: true, fit: true }],
+          },
+          {
             kind: "redacted",
             mt: 30,
             b: "Admin web platform — not shown",
@@ -813,7 +818,7 @@ export const CASES: Record<string, CaseStudy> = {
       { icon: "monitor", label: "Web prototype" },
       { icon: "arrow-up", label: "Agritech" },
     ],
-    hero: { src: "/agrilink/web-prototype.png", alt: "AgriLink prototype on the Afrinovators site" },
+    hero: { src: "/agrilink/web-landing.png", alt: "Afrinovators landing page" },
     meta: [
       { lab: "Role", val: "Builder" },
       { lab: "Context", val: "Afrinovators · ALU think tank" },

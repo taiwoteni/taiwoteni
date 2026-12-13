@@ -560,16 +560,16 @@ export const EDUCATION: { w: string; h4: string; d: string; n?: string }[] = [
   { w: "2020 — 2023", h4: "Thames Valley College International", d: "High School Diploma — Science · Lagos" },
 ];
 
-/** [slug, name, ext, height] — mirrors the org list in site.js. */
-export const ORGS: [string, string, string, number][] = [
-  ["softcom", "Softcom", "png", 27],
-  ["troco", "Troco", "png", 25],
+/** [slug, name, ext, height, href?] — mirrors the org list in site.js. No href: the logo isn't a link. */
+export const ORGS: [string, string, string, number, string?][] = [
+  ["softcom", "Softcom", "png", 27, "https://softcom.ng"],
+  ["troco", "Troco", "png", 25, "https://www.troco.ng"],
   ["orems", "Orems Cybernetics", "png", 26],
   ["bloom", "Bloom", "svg", 28],
-  ["qobi", "Qobi", "png", 26],
-  ["alu", "African Leadership University", "png", 23],
-  ["niit", "NIIT", "svg", 22],
-  ["alx", "ALX", "svg", 24],
+  ["qobi", "Qobi", "png", 26, "https://www.qobi-copilot.xyz"],
+  ["alu", "African Leadership University", "png", 23, "https://www.alueducation.com"],
+  ["niit", "NIIT", "svg", 22, "https://www.niit.com"],
+  ["alx", "ALX", "svg", 24, "https://www.alxafrica.com"],
 ];
 
 export const TESTIMONIALS: { initial: string; quote: ReactNode; by: string; role: string }[] = [

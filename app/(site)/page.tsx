@@ -138,11 +138,28 @@ export default function HomePage() {
 
       <div className="mq" aria-label="Organisations I've built for and with">
         <div className="mq-track" id="mqTrack">
-          {[...ORGS, ...ORGS].map(([slug, name, ext, h], i) => (
-            <div className="mq-item" key={`${slug}-${i}`}>
-              <img src={`/assets/logos/${slug}.${ext}`} alt={name} style={{ height: `${h}px` }} />
-            </div>
-          ))}
+          {[...ORGS, ...ORGS].map(([slug, name, ext, h, href], i) => {
+            // The second copy only exists to make the loop seamless: hide it from screen readers and the tab order.
+            const dup = i >= ORGS.length;
+            const logo = <img src={`/assets/logos/${slug}.${ext}`} alt={name} style={{ height: `${h}px` }} />;
+            return href ? (
+              <a
+                className="mq-item"
+                key={`${slug}-${i}`}
+                href={href}
+                target="_blank"
+                rel="noopener"
+                aria-hidden={dup || undefined}
+                tabIndex={dup ? -1 : undefined}
+              >
+                {logo}
+              </a>
+            ) : (
+              <div className="mq-item" key={`${slug}-${i}`} aria-hidden={dup || undefined}>
+                {logo}
+              </div>
+            );
+          })}
         </div>
       </div>
 
