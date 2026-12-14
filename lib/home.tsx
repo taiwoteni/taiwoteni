@@ -27,7 +27,7 @@ export const WORK: WorkCard[] = [
     slug: "troco",
     name: "Troco",
     no: "02",
-    role: "Founding & Senior Engineer",
+    role: "Founding Engineer & Engineering Lead",
     flip: true,
     initial: "T",
     meta: "troco · android",
@@ -35,8 +35,8 @@ export const WORK: WorkCard[] = [
     desc: (
       <>
         Escrow-based fintech that builds trust into digital transactions: real-time tracking, dispute resolution,
-        three-party broker flows, and payments for buyers and sellers. I built the technical foundation from scratch and
-        led the pivot into a full marketplace.
+        three-party broker flows, and payments for buyers and sellers. I joined as founding engineer and engineering
+        lead, built the product from scratch, and led the pivot into a full marketplace.
       </>
     ),
     kpis: [
@@ -187,7 +187,7 @@ export const WORK: WorkCard[] = [
     slug: "star-taskz",
     name: "Star Taskz",
     no: "08",
-    role: "Builder",
+    role: "Creator · hackathon project",
     flip: true,
     initial: "S",
     meta: "star taskz · voice",
@@ -492,9 +492,9 @@ export const EXPERIENCE: Job[] = [
     when: "Jun 2024 — Sep 2026",
     org: "Troco Technologies",
     loc: "Lagos, Nigeria",
-    rl: "Founding & Senior Software Engineer",
+    rl: "Founding Engineer & Engineering Lead",
     points: [
-      "Built the product from scratch and owned the technical foundation and architecture.",
+      "Joined as founding engineer and engineering lead (not a founder of the company); built the product from scratch and owned the technical foundation and architecture.",
       "Spearheaded the strategic pivot repositioning Troco as a full marketplace.",
       "Directed a team of engineers and shipped core features across the product lifecycle.",
     ],
@@ -639,49 +639,3 @@ export const ORGS: [string, string, string, number, string?][] = [
   ["alx", "ALX", "svg", 24, "https://www.alxafrica.com"],
 ];
 
-export const TESTIMONIALS: { initial: string; quote: ReactNode; by: string; role: string }[] = [
-  {
-    initial: "A",
-    quote: (
-      <>
-        He operates years beyond his age. We handed him an ambiguous, high-stakes brief and he came back with an
-        architecture the <em>entire senior team</em> trusted on day one.
-      </>
-    ),
-    by: "A. O.",
-    role: "Engineering Lead · Softcom",
-  },
-  {
-    initial: "R",
-    quote: (
-      <>
-        Teni built Troco from nothing and had <em>a thousand people using it in three months.</em> Rare to find someone
-        who ships that fast and that carefully.
-      </>
-    ),
-    by: "R. A.",
-    role: "Co-founder · Troco",
-  },
-  {
-    initial: "M",
-    quote: (
-      <>
-        Calm, precise, and relentless. He reads the boring places so the important things <em>don&apos;t stay unseen</em>,
-        and ships before anyone expects it.
-      </>
-    ),
-    by: "Mentor",
-    role: "ALU Claude Builders Club",
-  },
-  {
-    initial: "K",
-    quote: (
-      <>
-        The kind of engineer who is fluent with <em>executives and code in the same meeting.</em> He owns the whole
-        problem, end to end.
-      </>
-    ),
-    by: "K. T.",
-    role: "Product Partner",
-  },
-];

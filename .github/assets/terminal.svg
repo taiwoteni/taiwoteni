@@ -32,9 +32,9 @@
     <text x="32" y="166" class="o" style="animation-delay:3.3s"><tspan class="y" font-weight="700">7 years</tspan><tspan class="w"> writing code</tspan><tspan class="m"> · </tspan><tspan class="w">first production code at </tspan><tspan class="y" font-weight="700">12</tspan><tspan class="m"> · </tspan><tspan class="w">on Google Play at </tspan><tspan class="y" font-weight="700">16</tspan></text>
     <!-- 3 -->
     <text x="32" y="202" class="o" style="animation-delay:3.7s"><tspan class="g">teni</tspan><tspan class="m">@</tspan><tspan class="b">kigali</tspan><tspan class="m"> ~ $</tspan></text>
-    <text x="186" y="202" class="w">ls ~/ventures</text>
+    <text x="186" y="202" class="w">ls ~/work</text>
     <rect x="308" y="186" width="150" height="22" fill="#0c0c0e" class="k3"/>
-    <text x="32" y="230" class="o b" font-weight="700" style="animation-delay:5s" xml:space="preserve">troco/  khove/  qobi/  orems/  bloom/  afrinovators/  axel/  star-taskz/</text>
+    <text x="32" y="230" class="o b" font-weight="700" style="animation-delay:5s" xml:space="preserve">tenza/  qobi/  khove/  troco/  orems/  bloom/  afrinovators/  axel/  star-taskz/</text>
     <!-- 4 -->
     <text x="32" y="266" class="o" style="animation-delay:5.4s"><tspan class="g">teni</tspan><tspan class="m">@</tspan><tspan class="b">kigali</tspan><tspan class="m"> ~ $</tspan></text>
     <text x="186" y="266" class="w">cat status.txt</text>

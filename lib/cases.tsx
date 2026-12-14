@@ -54,7 +54,7 @@ export const CASES: Record<string, CaseStudy> = {
     name: "Troco",
     title: "Troco — Case Study · Teninlanimi Taiwo",
     description:
-      "Troco: a secure, escrow-based fintech platform. Founding & Senior Engineer. Full project breakdown.",
+      "How Teni Taiwo built Troco, an escrow-based marketplace, as its founding engineer and engineering lead. Full project breakdown.",
     kicker: "Case Study · 02",
     visit: { label: "Visit troco.ng", href: "https://www.troco.ng", external: true },
     headline: ["Troco — a marketplace built on ", "trust", ", not hope."],
@@ -73,7 +73,7 @@ export const CASES: Record<string, CaseStudy> = {
     ],
     hero: { src: "/troco-app.png", alt: "Troco app", ph: "// troco-app.png" },
     meta: [
-      { lab: "Role", val: "Founding & Senior Engineer" },
+      { lab: "Role", val: "Founding Engineer & Engineering Lead" },
       { lab: "Timeline", val: "Jun 2024 — Sep 2026" },
       { lab: "Company", val: "Troco Technologies · Lagos" },
       { lab: "Status", val: "Live on Google Play" },
@@ -90,8 +90,8 @@ export const CASES: Record<string, CaseStudy> = {
             released when both sides are satisfied, with a full audit trail in between.
           </>,
           <>
-            I joined as the founding engineer and built the product from scratch, owning the technical foundation, the
-            architecture, and the team that grew around it. I later spearheaded the <b>strategic pivot</b> that
+            I didn&apos;t found Troco. I joined as its <b>founding engineer and engineering lead</b>, built the product
+            from scratch, and owned the technical foundation, the architecture, and the team that grew around it. I later spearheaded the <b>strategic pivot</b> that
             repositioned Troco from a single-purpose escrow tool into a full marketplace app, backed by an internal{" "}
             <b>admin web platform</b> for order verification, driver dispatch, and dispute handling.
           </>,
@@ -164,21 +164,6 @@ export const CASES: Record<string, CaseStudy> = {
           },
         ],
       },
-      /* Client satisfaction hidden until real quotes come in. To restore: uncomment, set Screens back to "06".
-      {
-        kind: "sat",
-        label: "05 — Client satisfaction",
-        quote: (
-          <>
-            Teni built Troco from nothing and had <em>a thousand people using it in three months.</em> Rare to find
-            someone who ships that fast and that carefully.
-          </>
-        ),
-        avatar: "R",
-        by: "R. A.",
-        role: "Co-founder · Troco",
-      },
-      */
       {
         kind: "screens",
         label: "05 — Screens",
@@ -306,21 +291,6 @@ export const CASES: Record<string, CaseStudy> = {
           { h4: "Mobile & AI", chips: ["Flutter", "Dart", "Claude API", "Gmail + Canvas APIs", "& many more"] },
         ],
       },
-      /* Client satisfaction hidden until real quotes come in. To restore: uncomment, set Screens back to "06".
-      {
-        kind: "sat",
-        label: "05 — Client satisfaction",
-        quote: (
-          <>
-            Calm, precise, and relentless. He reads the boring places so the important things{" "}
-            <em>don&apos;t stay unseen</em>, and ships before anyone expects it.
-          </>
-        ),
-        avatar: "M",
-        by: "Mentor",
-        role: "ALU Claude Builders Club",
-      },
-      */
       {
         kind: "screens",
         label: "05 — Screens",
@@ -1010,21 +980,6 @@ export const CASES: Record<string, CaseStudy> = {
           },
         ],
       },
-      /* Client satisfaction hidden until real quotes come in. To restore: uncomment, set Screens back to "06".
-      {
-        kind: "sat",
-        label: "05 — Client satisfaction",
-        quote: (
-          <>
-            He took an ambiguous brief and returned a <em>shippable platform</em>, owning the architecture and the hard
-            security decisions without being asked twice.
-          </>
-        ),
-        avatar: "O",
-        by: "Founder",
-        role: "Orems Cybernetics",
-      },
-      */
       {
         kind: "screens",
         label: "05 — Screens",
@@ -1222,7 +1177,7 @@ export const CASES: Record<string, CaseStudy> = {
     ],
     hero: { src: "/star-taskz.png", alt: "Star Taskz app", ph: "// star-taskz.png" },
     meta: [
-      { lab: "Role", val: "Builder" },
+      { lab: "Role", val: "Creator · hackathon project" },
       { lab: "Timeline", val: "2024" },
       { lab: "Type", val: "Conversational AI · Productivity" },
       { lab: "Status", val: "Built" },
@@ -1294,21 +1249,6 @@ export const CASES: Record<string, CaseStudy> = {
           { h4: "Integrations", chips: ["Google Calendar", "GitHub", "Notion", "Jira"] },
         ],
       },
-      /* Client satisfaction hidden until real quotes come in. To restore: uncomment, set Screens back to "06".
-      {
-        kind: "sat",
-        label: "05 — Client satisfaction",
-        quote: (
-          <>
-            It actually changed how I capture work. I just <em>talk, and it&apos;s handled.</em> The GitHub sync means
-            nothing falls through the cracks anymore.
-          </>
-        ),
-        avatar: "U",
-        by: "Early user",
-        role: "Star Taskz",
-      },
-      */
       {
         kind: "screens",
         label: "05 — Screens",

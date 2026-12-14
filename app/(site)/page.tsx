@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import HomeEffects from "@/components/site/HomeEffects";
 import { ArrowExternal, ArrowRight, LockKeyhole } from "@/components/Svg";
 import { StackGlyphIcon, StackNetwork } from "@/components/site/StackGlyphs";
-import { EDUCATION, EXPERIENCE, ORGS, STACK, /* TESTIMONIALS, */ WALKTHROUGHS, WORK, type WorkCard } from "@/lib/home";
+import { EDUCATION, EXPERIENCE, ORGS, STACK, WALKTHROUGHS, WORK, type WorkCard } from "@/lib/home";
 import { JsonLd, homeJsonLd } from "@/lib/seo";
 import { CONTACT_EMAIL, CONTACT_TOPICS, LINKEDIN_URL } from "@/lib/site";
 
@@ -131,9 +131,9 @@ export default function HomePage() {
           </div>
           <div className="stat">
             <b>
-              <em data-count="8">0</em> ventures
+              <em data-count="9">0</em> products
             </b>
-            <span>Founder, founding or lead engineer across four sectors</span>
+            <span>Built or led, across five sectors</span>
           </div>
         </div>
       </div>
@@ -259,7 +259,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="lbl rv">03 — Experience</div>
           <h2 className="sh rv">
-            Eight ventures, four sectors, one pattern: <em>own the whole problem.</em>
+            Nine products, five sectors, one pattern: <em>own the whole problem.</em>
           </h2>
           <div className="tl">
             {EXPERIENCE.map((job) => (
@@ -426,72 +426,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* Testimonials hidden until real quotes come in. To restore: uncomment this block, re-add
-          TESTIMONIALS to the @/lib/home import, and set Contact back to "09".
-      <section id="testimonials">
-        <div className="wrap">
-          <div className="lbl rv">08 — Testimonials</div>
-          <h2 className="sh rv">Words from the people I&apos;ve built alongside.</h2>
-          <p className="ssub rv">
-            Placeholders below, marked as samples. <b>Send me the real quotes and I&apos;ll swap them in</b>; the slider
-            scales to as many as you add.
-          </p>
-          <div
-            className="tw rv"
-            id="tw"
-            tabIndex={0}
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Testimonials"
-          >
-            <div className="tstage">
-              {TESTIMONIALS.map((t, i) => (
-                <figure className={i === 0 ? "ts on" : "ts"} data-initial={t.initial} key={t.initial}>
-                  <span className="tag">sample</span>
-                  <q>{t.quote}</q>
-                  <figcaption className="by">
-                    <div className="av">{t.initial}</div>
-                    <div>
-                      <b>{t.by}</b>
-                      <span>{t.role}</span>
-                    </div>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-            <div className="tbar">
-              <i></i>
-            </div>
-            <div className="tctl">
-              <div className="tdots" role="tablist" aria-label="Choose testimonial">
-                {TESTIMONIALS.map((t, i) => (
-                  <button
-                    className={i === 0 ? "tdot on" : "tdot"}
-                    type="button"
-                    aria-label={`Show testimonial ${i + 1}`}
-                    aria-current={i === 0 ? "true" : "false"}
-                    key={t.initial}
-                  >
-                    {t.initial}
-                  </button>
-                ))}
-              </div>
-              <div className="tarr">
-                <button className="ta" id="tPrev" type="button" aria-label="Previous testimonial">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M19 12H5M11 18l-6-6 6-6" />
-                  </svg>
-                </button>
-                <button className="ta" id="tNext" type="button" aria-label="Next testimonial">
-                  <ArrowRight />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      */}
 
       <section id="resume" style={{ paddingTop: 0 }}>
         <div className="wrap">

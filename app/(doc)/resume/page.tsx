@@ -84,12 +84,13 @@ const EXPERIENCE: Entry[] = [
   {
     org: "Troco Technologies",
     when: "Jun 2024 — Sep 2026",
-    role: "Founding & Senior Software Engineer",
+    role: "Founding Engineer & Engineering Lead",
     sub: "· Lagos, Nigeria",
     ctx: "Escrow-based fintech bringing trust to peer-to-peer and marketplace transactions. Live on Google Play.",
     points: [
       <>
-        Built the product <b>from scratch</b> and owned the technical foundation: escrow state machine, payment
+        Joined as founding engineer and engineering lead (not a founder of the company). Built the product{" "}
+        <b>from scratch</b> and owned the technical foundation: escrow state machine, payment
         integration, real-time order tracking, and dispute resolution.
       </>,
       <>

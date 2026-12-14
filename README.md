@@ -7,17 +7,17 @@
   <a href="mailto:teninlanimitaiwo@gmail.com"><img src="https://img.shields.io/badge/email-say%20hi-3a3a40?style=flat-square&labelColor=16161a" alt="Email"></a>
 </p>
 
-<img src=".github/assets/stats.png" width="100%" alt="1,000+ Troco users within three months of launch · 4 days, Qobi zero to shipped · Since 12, seven years writing code · 8 ventures as founder, founding or lead engineer">
+<img src=".github/assets/stats.png" width="100%" alt="1,000+ Troco users within three months of launch · 4 days, Qobi zero to shipped · Since 12, seven years writing code · 9 products, built or led across five sectors">
 
 ### About
 
 <img src=".github/assets/portrait.png" align="right" width="260" alt="Portrait of Teni Taiwo">
 
-I'm Teni, a solutions architect and founder working between Kigali and Lagos.
+I'm Teni, a solutions architect and software engineer working between Kigali and Lagos.
 
 I wrote my first production code at 12. At 13 I started Axel, a full social platform with a feed, stories, reels, voice-note messaging, and audio and video calls, and I built all of it myself. It was more than I could finish at the time, so I paused it instead of cutting it down. Three years later I came back and shipped the whole thing to Google Play. I was 16.
 
-Seven years in, I work the same way. I've been the founder, founding engineer or lead on eight ventures across four sectors. Most recently I was a Solutions Architect at Softcom, designing systems for the public sector and financial institutions.
+Seven years in, I work the same way. I've built or led nine products across five sectors. I founded Qobi and Khove, built Axel and Tenza on my own, and joined Troco as its founding engineer and engineering lead. Most recently I was a Solutions Architect at Softcom, designing systems for the public sector and financial institutions.
 
 The work I like best is where code, product and strategy meet. That means turning what leadership needs into an architecture, leading the people who build it, and writing a good share of the code myself.
 
@@ -27,12 +27,12 @@ I'm studying Software Engineering (AI & ML) at African Leadership University and
 
 ### Selected work
 
-A few of the products I've built or led. **Troco** is where I learned to build for real users: escrow payments between strangers, with 1,000+ users in the first three months. **Qobi** and **Khove** are my own. Qobi reads a student's inbox and Canvas without ever writing to them, and works out what's actually at stake. Khove puts GitHub, Google Calendar and Jira behind a single agent. **Tenza** is the newest: a football career game for Android that I'm building alone in Godot, where the match is simulated and the moments that decide it are yours to play in 3D. The **Softcom** work is national-scale and under NDA, so it stays a redacted card here.
+A few of the products I've built or led. **Troco** is where I learned to build for real users. I joined as its founding engineer and engineering lead and built escrow payments between strangers, with 1,000+ users in the first three months. **Qobi** and **Khove** are my own. Qobi reads a student's inbox and Canvas without ever writing to them, and works out what's actually at stake. Khove puts GitHub, Google Calendar and Jira behind a single agent. **Tenza** is the newest: a football career game for Android that I'm building alone in Godot, where the match is simulated and the moments that decide it are yours to play in 3D. The **Softcom** work is national-scale and under NDA, so it stays a redacted card here.
 
 <a href="https://www.teninlanimi.xyz/work/tenza"><img src=".github/assets/card-tenza.png" width="100%" alt="Tenza, latest: a football career game for Android. Creator and sole developer, 2026. 681 story scenes, 408 real clubs, 60 fps on a mid-range phone."></a>
 
 <p>
-  <a href="https://www.teninlanimi.xyz/work/troco"><img src=".github/assets/card-troco.png" width="49%" alt="Troco: escrow fintech. Founding & Senior Engineer. 1,000+ users in 3 months."></a>
+  <a href="https://www.teninlanimi.xyz/work/troco"><img src=".github/assets/card-troco.png" width="49%" alt="Troco: escrow fintech. Founding Engineer & Engineering Lead. 1,000+ users in 3 months."></a>
   <a href="https://www.teninlanimi.xyz/work/qobi"><img src=".github/assets/card-qobi.png" width="49%" alt="Qobi: privacy-first AI co-pilot. Founder. Zero to shipped in 4 days."></a>
 </p>
 <p>
@@ -60,7 +60,7 @@ Most of my roles overlapped, and that's easier to see than to explain. Each bran
 2020     feat(axel)          start a full social platform, solo · age 13
 2023     feat(axel)          come back after 3 years, ship it to Google Play · age 16
 2024     feat(niit)          2nd place, nationwide innovation hackathon, as team lead · age 17
-2024-06  feat(troco)         founding engineer · built from scratch → 1,000+ users in 3 months
+2024-06  feat(troco)         founding engineer & engineering lead · built the product from scratch → 1,000+ users in 3 months
 2025-03  feat(orems)         lead / founding engineer · commerce + escrow, zero to launch
 2025-09  feat(bloom)         founding engineer · core mobile commerce experience
 2025-10  feat(softcom)       solutions architect · national-scale systems (NDA)

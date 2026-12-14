@@ -6,7 +6,7 @@ export const PERSON_ID = abs("/#person");
 export const WEBSITE_ID = abs("/#website");
 
 export const HOME_DESCRIPTION =
-  "Teninlanimi (Teni) Taiwo: Solutions Architect, builder and founder. Secure, intelligent systems built at national scale, and consumer products taken from zero to launch.";
+  "Teninlanimi (Teni) Taiwo: Solutions Architect and software engineer. Founder of Qobi and Khove; founding engineer and engineering lead at Troco. Secure, intelligent systems built at national scale, and consumer products taken from zero to launch.";
 
 export function personSchema() {
   return {
@@ -99,13 +99,13 @@ export function caseJsonLd(c: { slug: string; name: string; title: string; descr
         "@type": "CreativeWork",
         "@id": `${url}#work`,
         url,
-        name: c.name,
+        name: `${c.name} — case study`,
         headline: c.title,
+        about: { "@type": "Thing", name: c.name },
         description: c.description,
         image: abs(c.hero),
         keywords: c.keywords.join(", "),
         author: { "@id": PERSON_ID },
-        creator: { "@id": PERSON_ID },
         isPartOf: { "@id": WEBSITE_ID },
         inLanguage: "en",
       },
