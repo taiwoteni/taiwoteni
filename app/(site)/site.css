@@ -274,8 +274,8 @@ h2.mv-k{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:
 .sk .sk-card:hover{transform:translateY(-4px);border-color:rgba(245,54,42,.28)}
 .sk-card:hover::after{opacity:1}
 .sk-card.lg{grid-column:span 4}
-.sk-card.full{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(24px,5vw,72px);background:radial-gradient(60% 120% at 88% 50%,rgba(245,54,42,.08),transparent 70%),var(--panel)}
-.sk-card.full::after{display:none}
+.sk-card.has-net{display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(20px,3vw,40px);background:radial-gradient(60% 120% at 88% 50%,rgba(245,54,42,.08),transparent 70%),var(--panel)}
+.sk-card.has-net::after{display:none}
 .sk-main{position:relative;z-index:1}
 .sk-g{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);display:grid;place-items:center;color:var(--dim);transition:color .4s,border-color .4s}
 .sk-g svg{width:22px;height:22px}
@@ -289,7 +289,7 @@ h2.mv-k{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:
 .chip:hover{color:var(--ink);border-color:var(--dim)}
 .chip.core{display:inline-flex;align-items:center;gap:8px;color:var(--ink);border-color:rgba(245,54,42,.32)}
 .chip.core::before{content:"";flex:none;box-shadow:none}
-.sk-net{width:min(308px,30vw);height:auto;overflow:visible}
+.sk-net{width:min(240px,20vw);height:auto;overflow:visible}
 .sk-net .e{stroke:rgba(244,241,234,.1);stroke-width:1}
 .sk-net .lit{stroke:rgba(245,54,42,.55);stroke-width:1.25}
 .sk-net .pulse{stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-dasharray:10 90;animation:skPulse 3.2s linear infinite;filter:drop-shadow(0 0 4px rgba(245,54,42,.7))}
@@ -298,7 +298,7 @@ h2.mv-k{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:
 @keyframes skPulse{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.sk-net .pulse{animation:none;stroke-dasharray:none;opacity:0}}
 @media(max-width:960px){.sk{grid-template-columns:1fr 1fr}.sk-card{grid-column:span 1}.sk-card.lg{grid-column:span 2}}
-@media(max-width:700px){.sk-card.full{grid-template-columns:1fr}.sk-net{width:100%;max-width:308px}}
+@media(max-width:700px){.sk-card.has-net{grid-template-columns:1fr}.sk-net{width:100%;max-width:308px}}
 @media(max-width:620px){.sk{grid-template-columns:1fr}.sk-card,.sk-card.lg{grid-column:auto}}
 
 /* education */

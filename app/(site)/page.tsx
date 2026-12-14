@@ -385,7 +385,10 @@ export default function HomePage() {
           </div>
           <div className="sk stg">
             {STACK.map((c) => (
-              <div className={c.size ? `sk-card ${c.size}` : "sk-card"} key={c.h4}>
+              <div
+                className={["sk-card", c.size, c.g === "ai" ? "has-net" : ""].filter(Boolean).join(" ")}
+                key={c.h4}
+              >
                 <div className="sk-main">
                   <div className="sk-g">
                     <StackGlyphIcon g={c.g} />
@@ -400,7 +403,7 @@ export default function HomePage() {
                     ))}
                   </ul>
                 </div>
-                {c.size === "full" ? <StackNetwork /> : null}
+                {c.g === "ai" ? <StackNetwork /> : null}
               </div>
             ))}
           </div>

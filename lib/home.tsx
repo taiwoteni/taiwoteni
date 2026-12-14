@@ -103,11 +103,42 @@ export const WORK: WorkCard[] = [
     live: { href: "https://www.khove.xyz", label: "khove.xyz" },
   },
   {
+    slug: "tenza",
+    name: "Tenza",
+    no: "05",
+    role: "Creator & sole developer",
+    flip: false,
+    initial: "T",
+    meta: "tenza · android game",
+    image: {
+      kind: "img",
+      src: "/tenza/web-landing.jpg",
+      alt: "Tenza landing page",
+      style: { objectPosition: "left center" },
+    },
+    badge: "Latest · Godot 4",
+    desc: (
+      <>
+        A single-player football career game for Android. Matches are simulated minute by minute, and at{" "}
+        <b>the moments that decide them, you take control in 3D</b> with real ball physics. Between matches, a career
+        and a story of 681 scenes that remembers every choice. Built solo: the engines, the art pipelines and the
+        landing page.
+      </>
+    ),
+    kpis: [
+      { b: "408", span: "real clubs, 23 leagues" },
+      { b: "681", span: "story scenes, 11 endings" },
+      { b: "60 fps", span: "on a mid-range phone" },
+    ],
+    tags: ["Godot 4", "GDScript", "Ball physics", "Match simulation", "Narrative systems"],
+    live: { href: "https://tenza-game.vercel.app", label: "tenza-game.vercel.app" },
+  },
+  {
     slug: "orems",
     name: "Orems",
-    no: "05",
+    no: "06",
     role: "Lead / Founding Engineer",
-    flip: false,
+    flip: true,
     initial: "O",
     meta: "orems · mobile commerce",
     image: { kind: "img", src: "/orems.png", alt: "Orems platform" },
@@ -123,9 +154,9 @@ export const WORK: WorkCard[] = [
   {
     slug: "agrilink",
     name: "AgriLink",
-    no: "06",
+    no: "07",
     role: "Builder",
-    flip: true,
+    flip: false,
     initial: "A",
     meta: "agrilink · agritech prototype",
     image: {
@@ -155,9 +186,9 @@ export const WORK: WorkCard[] = [
   {
     slug: "star-taskz",
     name: "Star Taskz",
-    no: "07",
+    no: "08",
     role: "Builder",
-    flip: false,
+    flip: true,
     initial: "S",
     meta: "star taskz · voice",
     image: { kind: "img", src: "/star-taskz.png", alt: "Star Taskz app" },
@@ -172,9 +203,9 @@ export const WORK: WorkCard[] = [
   {
     slug: "axel",
     name: "Axel",
-    no: "08",
+    no: "09",
     role: "Sole builder",
-    flip: true,
+    flip: false,
     initial: "A",
     meta: "axel · social platform",
     image: { kind: "picture", mobile: "/axel/card-wide.png", src: "/axel/card-home.png", alt: "Axel social platform" },
@@ -508,10 +539,10 @@ export const EXPERIENCE: Job[] = [
 /* Stack, education, marquee, testimonials                              */
 /* ------------------------------------------------------------------ */
 
-export type StackGlyph = "arch" | "mobile" | "web" | "data" | "cloud" | "ai";
+export type StackGlyph = "arch" | "mobile" | "web" | "data" | "cloud" | "games" | "ai";
 
 /** `core` marks the daily drivers (shown with a red dot); `size` sets the card's span in the bento grid. */
-export const STACK: { h4: string; d: string; g: StackGlyph; chips: string[]; core: string[]; size?: "lg" | "full" }[] = [
+export const STACK: { h4: string; d: string; g: StackGlyph; chips: string[]; core: string[]; size?: "lg" }[] = [
   {
     h4: "Architecture & Leadership",
     d: "Designing the system, then leading the team that builds it.",
@@ -563,10 +594,17 @@ export const STACK: { h4: string; d: string; g: StackGlyph; chips: string[]; cor
     core: ["GCP", "AWS EC2", "Docker"],
   },
   {
+    h4: "Games",
+    d: "A football career game, from ball physics to story.",
+    g: "games",
+    chips: ["Godot 4", "GDScript", "Jolt physics", "Shaders", "Blender", "Mixamo"],
+    core: [],
+  },
+  {
     h4: "AI",
     d: "Models wired into real products: agents, voice and documents.",
     g: "ai",
-    size: "full",
+    size: "lg",
     chips: ["Claude API", "AWS Bedrock", "LLM integration", "Conversational AI", "Speech-to-text", "OCR pipelines"],
     core: ["Claude API", "AWS Bedrock", "LLM integration"],
   },

@@ -45,7 +45,7 @@ export type CaseStudy = {
 const DISCUSS = { label: "Discuss this project", href: "/#contact", external: false };
 
 /** Home-page order; "Next case" walks this list and wraps around. */
-export const CASE_ORDER = ["troco", "qobi", "khove", "orems", "agrilink", "star-taskz", "axel"] as const;
+export const CASE_ORDER = ["troco", "qobi", "khove", "tenza", "orems", "agrilink", "star-taskz", "axel"] as const;
 
 export const CASES: Record<string, CaseStudy> = {
   /* ================================================================ */
@@ -653,13 +653,274 @@ export const CASES: Record<string, CaseStudy> = {
   },
 
   /* ================================================================ */
+  tenza: {
+    slug: "tenza",
+    name: "Tenza",
+    title: "Tenza — Case Study · Teninlanimi Taiwo",
+    description:
+      "Tenza: a single-player football career game for Android, built solo in Godot 4. Simulated matches, 3D key moments with real ball physics, and a story that remembers every choice. Full project breakdown.",
+    kicker: "Case Study · 05 · Latest",
+    visit: { label: "Visit tenza-game.vercel.app", href: "https://tenza-game.vercel.app", external: true },
+    headline: ["Tenza — from a Lagos street to ", "the top of world football."],
+    tagline: (
+      <>
+        A single-player football career game for Android, built solo in <b>Godot 4</b>. Matches are simulated minute by
+        minute; at <b>the four to eight moments that decide each one</b>, the game hands you control in 3D, with real
+        ball physics. Between matches: a career, and a story that remembers every choice.
+      </>
+    ),
+    platforms: [
+      { icon: "phone", label: "Android" },
+      { icon: "globe", label: "Web landing page" },
+    ],
+    hero: { src: "/tenza/web-landing.jpg", alt: "Tenza landing page: Tobi Adeyemi has a street, a ball and a nickname" },
+    meta: [
+      { lab: "Role", val: "Creator & sole developer" },
+      { lab: "Timeline", val: "Nov 2026 — now" },
+      { lab: "Type", val: "Mobile game · Godot 4" },
+      { lab: "Status", val: "In development" },
+    ],
+    sections: [
+      {
+        kind: "lead",
+        label: "01 — Overview",
+        h2: "Play the moments that decide matches. Live the weeks between them.",
+        prose: [
+          <>
+            You are <b>Tobi &quot;Tenza&quot; Adeyemi</b>, a fifteen-year-old right winger from Adelabu Street in
+            Surulere, Lagos. The game follows him from tyre-goal street matches to the top of world football, and on to
+            whatever he becomes when he stops.
+          </>,
+          <>
+            Football games usually make you choose: manage the career, or play every minute. Tenza splits the match
+            instead. A <b>match engine simulates the ninety minutes</b> with momentum, commentary and VAR, and at the
+            moments that decide it, it hands you a <b>short 3D scene</b>: a free kick, a one-on-one, a skill run, a
+            volley. What you do there goes straight back into the score, his rating and the story.
+          </>,
+          <>
+            Under the hood it&apos;s <b>a set of engines that hand work to each other</b>: the match sim, the 3D moments,
+            the career and the story. I&apos;m building all of it alone, along with the art pipelines and the landing
+            page. The code is open on{" "}
+            <a href="https://github.com/taiwoteni/tenza" target="_blank" rel="noopener">
+              GitHub
+            </a>
+            .
+          </>,
+        ],
+      },
+      {
+        kind: "kpis",
+        label: "02 — The world in numbers",
+        items: [
+          { v: <b>23</b>, l: "Leagues, with real season calendars, cups and continental competitions" },
+          { v: <b>408</b>, l: "Clubs, each with a generated stadium sized by its capacity" },
+          { v: <b>6,803</b>, l: "Players who grow, peak, retire and are replaced" },
+          { v: <b>681</b>, l: "Story scenes over eight acts, every choice remembered" },
+          { v: <b>11</b>, l: "Endings, decided by how the career was lived" },
+        ],
+      },
+      {
+        kind: "resp",
+        label: "03 — Decisions that mattered",
+        h2: "Where the engineering actually went.",
+        items: [
+          {
+            n: "01",
+            b: "Real ball physics, not canned animation",
+            span: "A 0.43 kg ball with drag, Magnus lift from spin and a seeded knuckle wobble. Every kicking moment shares one control: aim with an arrow, then tap the ball to choose where you strike it.",
+          },
+          {
+            n: "02",
+            b: "A keeper who reads the flight",
+            span: "He plans each save from the ball's predicted path and re-reads it every few hundredths of a second, so a late curl can still beat him. Probed with random shots, the weakest keeper saves about 75% of those that would go in, the best about 92%.",
+          },
+          {
+            n: "03",
+            b: "A seeded match engine",
+            span: "Ninety minutes, one tick a minute, seeded so the same setup replays exactly, knuckleballs included. Momentum, rivalries, VAR reviews and red cards all come out of the same model.",
+          },
+          {
+            n: "04",
+            b: "Story choices wired to the real game",
+            span: "A bid in a story scene becomes a real transfer offer, a purchase comes out of his real bank balance, and a row before a match leaves him distracted on the pitch.",
+          },
+          {
+            n: "05",
+            b: "A world that keeps living",
+            span: "Real calendars, CAF's schedule for Nigeria call-ups, transfers under a 70% squad-cost rule, contract talks against a director's patience, and awards voted on every player's actual season.",
+          },
+          {
+            n: "06",
+            b: "60 fps on a mid-range phone",
+            span: "A probe build showed the phone was limited by triangles, not pixels, so that's where the budget went: two shadow cascades, thinned grass, 3D at 0.7 scale. The free kick holds 58–61 fps on a Galaxy A34.",
+          },
+          {
+            n: "07",
+            b: "Tested without a screen",
+            span: "27 headless test scripts cover the physics, the keeper, every moment, the sim, the season, the story's wiring and the endings. Probes measure balance over many runs: how often keepers save, how goals fall.",
+          },
+          {
+            n: "08",
+            b: "Data, never hard-coded",
+            span: "Every number and word the game uses lives in JSON: clubs, players, story, tuning. The football rules follow the IFAB Laws of the Game 2026/27.",
+          },
+        ],
+      },
+      {
+        kind: "stack",
+        label: "04 — Frameworks & stack",
+        h2: "The toolkit behind Tenza.",
+        cols: [
+          { h4: "Game", chips: ["Godot 4.7", "GDScript (static typed)", "Jolt physics", "Shaders", "Android"] },
+          {
+            h4: "Systems",
+            chips: ["Match simulation", "Career & finance", "Storylets", "Romance & life arcs", "JSON save"],
+          },
+          {
+            h4: "Art pipeline",
+            chips: ["Blender", "MakeHuman (MPFB)", "Mixamo", "Python bake scripts", "Painted portraits"],
+          },
+          { h4: "Landing page", chips: ["Vite", "React 18", "TypeScript", "framer-motion", "Lenis", "Canvas"] },
+        ],
+      },
+      {
+        kind: "screens",
+        label: "05 — Screens",
+        h2: "Inside the game, and around it.",
+        h2Mb: 14,
+        intro: (
+          <>
+            The match is only half the game. The rest is the people around him, the money, and the choices the story
+            keeps.
+          </>
+        ),
+        blocks: [
+          {
+            kind: "figs",
+            figs: [
+              {
+                src: "/tenza/screens.jpg",
+                alt: "Tenza in-game: the skill run, the shot, the team talk and the key art",
+                n: "Screen 01 · The moments",
+                h4: "One gesture beats one tackle",
+                ps: [
+                  <>
+                    In the <b>skill run</b>, Tenza runs at defenders anywhere on the pitch. As a tackle comes in, the game
+                    slows and asks for the gesture that beats it: a flick over a slide, a roulette for a challenge from
+                    the blind side. Six skills, six tackles.
+                  </>,
+                  <>
+                    Each run ends with one control: a shot, a pass, or the man beaten. Before kick-off, the team talk sets
+                    the plan.
+                  </>,
+                ],
+                reads: (
+                  <>
+                    Why it matters: get the gesture wrong or late and the tackle always goes in. The moment is a skill
+                    test, not a cutscene.
+                  </>
+                ),
+              },
+              {
+                src: "/tenza/cards.jpg",
+                alt: "Tenza's player card at ages 15, 19 and 26",
+                n: "Screen 02 · The player",
+                h4: "His sheet grows week by week",
+                ps: [
+                  <>
+                    <b>Thirty attributes</b> grow from training, his moments and skill points, braked by age and
+                    potential. His looks change across seven stages, with his own hair and facial hair at each age.
+                  </>,
+                  <>The card goes from 53 on the street at 15 to 84 at his peak, if the career gets him there.</>,
+                ],
+                reads: (
+                  <>
+                    Why it matters: progress you can see on his face as well as in his numbers makes the years feel
+                    lived.
+                  </>
+                ),
+              },
+              {
+                src: "/tenza/cast.jpg",
+                alt: "Tenza's cast: Mama, Kunle, Coach Bayo, Grace, Big Sola, Aunty Bisi, Uncle Femi, Tunde, Dami, Coach Eze, Rivas, Mendel",
+                n: "Screen 03 · The cast",
+                h4: "Nobody makes it alone",
+                ps: [
+                  <>
+                    Mama, the coaches, the friends from the street, the agent. Every character is built in Blender,
+                    rendered in ten expressions, then painted over.
+                  </>,
+                  <>
+                    The story is told as <b>conversations on his phone</b>: a chat for each person, written from what
+                    really happened in his career.
+                  </>,
+                ],
+                reads: (
+                  <>
+                    Why it matters: the people give the football its stakes, and what happens with them carries onto
+                    the pitch.
+                  </>
+                ),
+              },
+              {
+                src: "/tenza/life.jpg",
+                alt: "Tenza's life: the dream car, a house for Mama, the yacht, gala night, world player of the year, a wedding",
+                n: "Screen 04 · The life",
+                h4: "Money changes everything",
+                ps: [
+                  <>
+                    Homes, cars, travel, a house for Mama: every purchase, ask and night out is a story scene with a real
+                    cost, paid from his actual bank balance.
+                  </>,
+                  <>
+                    Award nights, a love story with its own ladder of dates, and eleven endings, from{" "}
+                    <b>World Champion</b> to <b>The Wasted Talent</b>.
+                  </>,
+                ],
+                reads: (
+                  <>
+                    Why it matters: how the career ends depends on how it was lived: trophies, clubs, family, money and
+                    integrity.
+                  </>
+                ),
+              },
+              {
+                src: "/tenza/web-landing.jpg",
+                alt: "Tenza landing page",
+                n: "Screen 05 · Landing page",
+                h4: "The game, playable before you install it",
+                ps: [
+                  <>
+                    A scroll-driven page in the game&apos;s own fonts and painted art, built in Vite, React and
+                    TypeScript.
+                  </>,
+                  <>
+                    It has <b>playable pieces</b>: a 2D canvas version of the free kick with the same aim and strike
+                    controls, a pad for the skill gestures, a deadline-day negotiation, and a real story scene.
+                  </>,
+                ],
+                reads: (
+                  <>
+                    Why it matters: a landing page that lets you take the free kick explains the game faster than any
+                    feature list.
+                  </>
+                ),
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+
+  /* ================================================================ */
   orems: {
     slug: "orems",
     name: "Orems",
     title: "Orems — Case Study · Teninlanimi Taiwo",
     description:
       "Orems: a mobile-first commerce and escrow platform. Lead / Founding Engineer. Full project breakdown.",
-    kicker: "Case Study · 05",
+    kicker: "Case Study · 06",
     visit: DISCUSS,
     headline: ["Orems — secure commerce, ", "end to end."],
     tagline: (
@@ -803,7 +1064,7 @@ export const CASES: Record<string, CaseStudy> = {
     title: "AgriLink — Case Study · Teninlanimi Taiwo",
     description:
       "Agrilink: connecting smallholder farmers to buyers and credit. Built under Afrinovators, a student agritech think tank at ALU.",
-    kicker: "Case Study · 06 · Afrinovators",
+    kicker: "Case Study · 07 · Afrinovators",
     visit: { label: "Visit Afrinovators", href: "https://afrinovators.vercel.app", external: true },
     headline: ["AgriLink — the solution, ", "in your hands."],
     tagline: (
@@ -945,7 +1206,7 @@ export const CASES: Record<string, CaseStudy> = {
     name: "Star Taskz",
     title: "Star Taskz — Case Study · Teninlanimi Taiwo",
     description: "Star Taskz: a conversational-AI task manager you talk to. Builder. Full project breakdown.",
-    kicker: "Case Study · 07",
+    kicker: "Case Study · 08",
     visit: DISCUSS,
     headline: ["Star Taskz — the task manager you ", "talk to."],
     tagline: (
@@ -1075,7 +1336,7 @@ export const CASES: Record<string, CaseStudy> = {
     title: "Axel — Case Study · Teninlanimi Taiwo",
     description:
       "Axel: a full social platform with feed, stories, reels, messaging, voice notes and calling. Started at 13, shipped at 16 as sole developer.",
-    kicker: "Case Study · 08 · Where it started",
+    kicker: "Case Study · 09 · Where it started",
     visit: DISCUSS,
     headline: ["Axel — your people, ", "full screen."],
     tagline: (

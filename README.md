@@ -27,7 +27,9 @@ I'm studying Software Engineering (AI & ML) at African Leadership University and
 
 ### Selected work
 
-A few of the products I've built or led. **Troco** is where I learned to build for real users: escrow payments between strangers, with 1,000+ users in the first three months. **Qobi** and **Khove** are my own. Qobi reads a student's inbox and Canvas without ever writing to them, and works out what's actually at stake. Khove puts GitHub, Google Calendar and Jira behind a single agent. The **Softcom** work is national-scale and under NDA, so it stays a redacted card here.
+A few of the products I've built or led. **Troco** is where I learned to build for real users: escrow payments between strangers, with 1,000+ users in the first three months. **Qobi** and **Khove** are my own. Qobi reads a student's inbox and Canvas without ever writing to them, and works out what's actually at stake. Khove puts GitHub, Google Calendar and Jira behind a single agent. **Tenza** is the newest: a football career game for Android that I'm building alone in Godot, where the match is simulated and the moments that decide it are yours to play in 3D. The **Softcom** work is national-scale and under NDA, so it stays a redacted card here.
+
+<a href="https://www.teninlanimi.xyz/work/tenza"><img src=".github/assets/card-tenza.png" width="100%" alt="Tenza, latest: a football career game for Android. Creator and sole developer, 2026. 681 story scenes, 408 real clubs, 60 fps on a mid-range phone."></a>
 
 <p>
   <a href="https://www.teninlanimi.xyz/work/troco"><img src=".github/assets/card-troco.png" width="49%" alt="Troco: escrow fintech. Founding & Senior Engineer. 1,000+ users in 3 months."></a>
@@ -48,7 +50,7 @@ A few of the products I've built or led. **Troco** is where I learned to build f
 
 Most of my roles overlapped, and that's easier to see than to explain. Each branch is a role, forked off `main` when it started. Late in 2025 I was building Troco, Orems and Bloom while starting as an architect at Softcom.
 
-<img src=".github/assets/timeline.png" width="100%" alt="Career timeline from 2019 to now: first code at 12; Axel 2020–2023, shipped to the Play Store at 16; NIIT 2023–2025 with a national hackathon 2nd place; Troco, Orems, Bloom and Softcom running in parallel from 2024; ALU, Khove, Afrinovators, Qobi and WEF Global Shapers in 2026.">
+<img src=".github/assets/timeline.png" width="100%" alt="Career timeline from 2019 to now: first code at 12; Axel 2020–2023, shipped to the Play Store at 16; NIIT 2023–2025 with a national hackathon 2nd place; Troco, Orems, Bloom and Softcom running in parallel from 2024; ALU, Khove, Afrinovators, Qobi, WEF Global Shapers and Tenza in 2026.">
 
 <details>
 <summary><code>git log --reverse --oneline career</code></summary>
@@ -67,6 +69,7 @@ Most of my roles overlapped, and that's easier to see than to explain. Each bran
 2026     feat(afrinovators)  technical lead · AgriLink agritech prototype
 2026-07  feat(qobi)          founder · read-only AI co-pilot, zero → shipped in 4 days
 2026-10  feat(wef)           Global Shaper · Kigali Hub
+2026-11  feat(tenza)         creator · football career game for Android, built solo in Godot
 HEAD  →                      open to roles · architecture, 0→1 product, fintech & AI
 ```
 
@@ -82,9 +85,9 @@ HEAD  →                      open to roles · architecture, 0→1 product, fin
 
 Mobile in Flutter, web in Next.js, services in Spring Boot and Node, running on GCP and AWS. For AI, I build on Claude and AWS Bedrock.
 
-<img src="https://skillicons.dev/icons?i=flutter,dart,react,nextjs,ts,tailwind,redux,firebase,spring,java,nodejs,express,py,django,postgres,redis,mongodb,prisma,gcp,aws,kubernetes,docker,githubactions,vercel&perline=12" width="420" alt="Flutter, Dart, React, Next.js, TypeScript, Tailwind, Redux, Firebase, Spring, Java, Node.js, Express, Python, Django, PostgreSQL, Redis, MongoDB, Prisma, GCP, AWS, Kubernetes, Docker, GitHub Actions, Vercel">
+<img src="https://skillicons.dev/icons?i=flutter,dart,react,nextjs,ts,tailwind,redux,firebase,spring,java,nodejs,express,py,django,postgres,redis,mongodb,prisma,gcp,aws,kubernetes,docker,githubactions,vercel,godot&perline=13" width="455" alt="Flutter, Dart, React, Next.js, TypeScript, Tailwind, Redux, Firebase, Spring, Java, Node.js, Express, Python, Django, PostgreSQL, Redis, MongoDB, Prisma, GCP, AWS, Kubernetes, Docker, GitHub Actions, Vercel, Godot">
 
-<sub><b>AI</b> · Claude API · AWS Bedrock · LLM integration · conversational AI · speech-to-text · OCR pipelines</sub>
+<sub><b>AI</b> · Claude API · AWS Bedrock · LLM integration · conversational AI · speech-to-text · OCR pipelines<br><b>Games</b> · Godot 4 · GDScript · Jolt physics · Blender</sub>
 
 ### Say hello
 

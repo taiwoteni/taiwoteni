@@ -37,6 +37,13 @@ const GLYPHS: Record<StackGlyph, React.ReactNode> = {
       <path className="acc" d="M12 16.5v-5M9.8 13.7 12 11.5l2.2 2.2" />
     </>
   ),
+  games: (
+    <>
+      <path d="M7 8h10a4 4 0 0 1 3.9 4.9l-.9 3.8a2.3 2.3 0 0 1-3.9 1.1L14 16h-4l-2.1 1.8A2.3 2.3 0 0 1 4 16.7l-.9-3.8A4 4 0 0 1 7 8z" />
+      <path d="M7.5 11v3M6 12.5h3" />
+      <path className="acc" d="M15.5 11.25h.01M17.5 13.25h.01" strokeWidth={2.4} />
+    </>
+  ),
   ai: (
     <>
       <path className="acc" d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8L4.5 10l4.8-1.7z" />
