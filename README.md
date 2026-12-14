@@ -21,7 +21,7 @@ Seven years in, I work the same way. I've built or led nine products across five
 
 The work I like best is where code, product and strategy meet. That means turning what leadership needs into an architecture, leading the people who build it, and writing a good share of the code myself.
 
-I'm studying Software Engineering (AI & ML) at African Leadership University and I'm a Global Shaper with the World Economic Forum's Kigali Hub.
+I'm studying Software Engineering at African Leadership University, specializing in machine learning, and I'm a Global Shaper with the World Economic Forum's Kigali Hub.
 
 <br clear="right">
 
@@ -36,7 +36,7 @@ A few of the products I've built or led. **Troco** is where I learned to build f
   <a href="https://www.teninlanimi.xyz/work/qobi"><img src=".github/assets/card-qobi.png" width="49%" alt="Qobi: privacy-first AI co-pilot. Founder. Zero to shipped in 4 days."></a>
 </p>
 <p>
-  <a href="https://www.teninlanimi.xyz/work/khove"><img src=".github/assets/card-khove.png" width="49%" alt="Khove: AI-native workspace for GitHub, Calendar and Jira. Founder."></a>
+  <a href="https://www.teninlanimi.xyz/work/khove"><img src=".github/assets/card-khove.png" width="49%" alt="Khove: AI-native workspace for GitHub, Calendar and Jira. Founder and sole builder."></a>
   <a href="https://www.softcom.xyz"><img src=".github/assets/card-softcom.png" width="49%" alt="Softcom: national-scale public-sector systems. Solutions Architect. Under NDA."></a>
 </p>
 <p>
@@ -64,8 +64,8 @@ Most of my roles overlapped, and that's easier to see than to explain. Each bran
 2025-03  feat(orems)         lead / founding engineer · commerce + escrow, zero to launch
 2025-09  feat(bloom)         founding engineer · core mobile commerce experience
 2025-10  feat(softcom)       solutions architect · national-scale systems (NDA)
-2026     feat(alu)           BSc Software Engineering (AI/ML) · African Leadership University
-2026     feat(khove)         founder · AI-native workspace: GitHub × Calendar × Jira
+2026     feat(alu)           BSc Software Engineering (ML) · African Leadership University
+2026     feat(khove)         founder & sole builder · AI-native workspace: GitHub × Calendar × Jira
 2026     feat(afrinovators)  technical lead · AgriLink agritech prototype
 2026-07  feat(qobi)          founder · read-only AI co-pilot, zero → shipped in 4 days
 2026-10  feat(wef)           Global Shaper · Kigali Hub

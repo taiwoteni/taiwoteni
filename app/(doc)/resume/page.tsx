@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import PrintButton from "@/components/doc/PrintButton";
 import { JsonLd, resumeJsonLd } from "@/lib/seo";
-import { CONTACT_EMAIL, LINKEDIN_URL, SITE_BRAND, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, SITE_BRAND, SITE_URL } from "@/lib/site";
 
 const title = "Teninlanimi Taiwo — Résumé";
 const description =
@@ -31,7 +31,7 @@ const EXPERIENCE: Entry[] = [
     org: "Softcom Limited",
     when: "Oct 2025 — Oct 2026",
     role: "Solutions Architect",
-    sub: "· embedded Product Manager · Lagos / Kigali",
+    sub: "· full-time · embedded Product Manager · Lagos / Kigali",
     ctx: "Enterprise technology firm delivering mission-critical systems to public-sector and financial institutions. Specific programmes are protected under NDA.",
     points: [
       <>
@@ -54,8 +54,8 @@ const EXPERIENCE: Entry[] = [
   },
   {
     org: "Khove",
-    when: "2026 — Sep 2026",
-    role: "Founder",
+    when: "Apr 2026 — Sep 2026",
+    role: "Founder & Sole Builder",
     sub: "· Kigali, Rwanda · khove.xyz",
     ctx: "AI-native workspace unifying GitHub, Google Calendar and Jira behind a single conversational interface. Live product.",
     points: [
@@ -85,7 +85,7 @@ const EXPERIENCE: Entry[] = [
     org: "Troco Technologies",
     when: "Jun 2024 — Sep 2026",
     role: "Founding Engineer & Engineering Lead",
-    sub: "· Lagos, Nigeria",
+    sub: "· contract · Lagos, Nigeria",
     ctx: "Escrow-based fintech bringing trust to peer-to-peer and marketplace transactions. Live on Google Play.",
     points: [
       <>
@@ -107,7 +107,7 @@ const EXPERIENCE: Entry[] = [
     org: "Orems Cybernetics",
     when: "Mar 2025 — Sep 2026",
     role: "Lead / Founding Engineer",
-    sub: "· Lagos, Nigeria",
+    sub: "· contract · Lagos, Nigeria",
     ctx: "Mobile-first commerce and escrow platform for individuals and businesses.",
     points: [
       <>Led the engineering effort end to end, from architecture through launch.</>,
@@ -139,7 +139,7 @@ const EXPERIENCE: Entry[] = [
   },
   {
     org: "Afrinovators",
-    when: "2026 — Aug 2026",
+    when: "May 2026 — Aug 2026",
     role: "Technical Lead",
     sub: "· ALU student think tank · Ikot Ekpene, Nigeria",
     ctx: "Student-built agritech think tank turning fertile ground in Ikot Ekpene into work.",
@@ -157,7 +157,7 @@ const EXPERIENCE: Entry[] = [
     org: "Bloom",
     when: "Sep 2025 — Jan 2026",
     role: "Founding Engineer & Mobile Developer",
-    sub: "· Lagos, Nigeria",
+    sub: "· contract · Lagos, Nigeria",
     points: [
       <>Built the core mobile commerce experience across the full development lifecycle.</>,
       <>Translated product requirements into clean, performant, user-facing features, and ran regular code reviews.</>,
@@ -264,12 +264,12 @@ const CAPABILITIES: [string, string][] = [
 const EDUCATION: [string, string, string][] = [
   [
     "African Leadership University",
-    "BSc — Software Engineering / AI & Machine Learning · Kigali, Rwanda · grant-funded admission",
+    "BSc — Software Engineering, Machine Learning specialization · Kigali, Rwanda · grant-funded admission",
     "2026 — 2029",
   ],
   [
     "National Institute of Information Technology",
-    "Professional Diploma — Full-Stack Software Engineering · Lagos · 3.5 / 4.0 GPA",
+    "Professional Diploma — Full-Stack Software Engineering · Lagos · First Class · 3.5 / 4.0 GPA",
     "2023 — 2025",
   ],
   ["ALX", "Professional Certificate — Back-End Software Engineering", "2025"],
@@ -307,6 +307,9 @@ export default function ResumePage() {
             </span>
             <span>
               <a href={LINKEDIN_URL}>linkedin.com/in/teninlanimi-taiwo</a>
+            </span>
+            <span>
+              <a href={GITHUB_URL}>github.com/taiwoteni</a>
             </span>
             <span>
               <a href={SITE_URL}>teninlanimi.xyz</a>

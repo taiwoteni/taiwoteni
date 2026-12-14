@@ -73,7 +73,7 @@ export const CASES: Record<string, CaseStudy> = {
     ],
     hero: { src: "/troco-app.png", alt: "Troco app", ph: "// troco-app.png" },
     meta: [
-      { lab: "Role", val: "Founding Engineer & Engineering Lead" },
+      { lab: "Role", val: "Founding Engineer & Engineering Lead · contract" },
       { lab: "Timeline", val: "Jun 2024 — Sep 2026" },
       { lab: "Company", val: "Troco Technologies · Lagos" },
       { lab: "Status", val: "Live on Google Play" },
@@ -344,8 +344,8 @@ export const CASES: Record<string, CaseStudy> = {
     ],
     hero: { src: "/khove/web-landing.png", alt: "Khove landing page" },
     meta: [
-      { lab: "Role", val: "Founder" },
-      { lab: "Timeline", val: "2026 — Sep 2026" },
+      { lab: "Role", val: "Founder & Sole Builder" },
+      { lab: "Timeline", val: "Apr 2026 — Sep 2026" },
       { lab: "Type", val: "AI-native developer tooling" },
       { lab: "Status", val: "Live" },
     ],
@@ -905,7 +905,7 @@ export const CASES: Record<string, CaseStudy> = {
     ],
     hero: { src: "/orems.png", alt: "Orems platform", ph: "// orems.png" },
     meta: [
-      { lab: "Role", val: "Lead / Founding Engineer" },
+      { lab: "Role", val: "Lead / Founding Engineer · contract" },
       { lab: "Timeline", val: "Mar 2025 — Sep 2026" },
       { lab: "Company", val: "Orems Cybernetics · Lagos" },
       { lab: "Status", val: "Zero to launch" },

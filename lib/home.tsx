@@ -80,7 +80,7 @@ export const WORK: WorkCard[] = [
     slug: "khove",
     name: "Khove",
     no: "04",
-    role: "Founder",
+    role: "Founder & Sole Builder",
     flip: true,
     initial: "K",
     meta: "khove · web platform",
@@ -444,7 +444,7 @@ export const EXPERIENCE: Job[] = [
     org: "Softcom Limited",
     loc: "Lagos / Kigali",
     rl: "Solutions Architect",
-    tag: "+ embedded PM",
+    tag: "full-time · embedded PM",
     points: [
       "Translated complex executive requirements into scalable, secure technical architecture.",
       "Led cross-functional senior teams designing cloud infrastructure for critical, national-scale systems.",
@@ -464,10 +464,10 @@ export const EXPERIENCE: Job[] = [
     ],
   },
   {
-    when: "2026 — Sep 2026",
+    when: "Apr 2026 — Sep 2026",
     org: "Khove",
     loc: "Kigali, Rwanda",
-    rl: "Founder",
+    rl: "Founder & Sole Builder",
     tag: "live product",
     points: [
       "Built an AI-native workspace unifying GitHub, Google Calendar, and Jira behind a single conversational interface.",
@@ -477,7 +477,7 @@ export const EXPERIENCE: Job[] = [
     ],
   },
   {
-    when: "2026 — Aug 2026",
+    when: "May 2026 — Aug 2026",
     org: "Afrinovators",
     loc: "ALU · Ikot Ekpene, Nigeria",
     rl: "Technical Lead",
@@ -493,6 +493,7 @@ export const EXPERIENCE: Job[] = [
     org: "Troco Technologies",
     loc: "Lagos, Nigeria",
     rl: "Founding Engineer & Engineering Lead",
+    tag: "contract",
     points: [
       "Joined as founding engineer and engineering lead (not a founder of the company); built the product from scratch and owned the technical foundation and architecture.",
       "Spearheaded the strategic pivot repositioning Troco as a full marketplace.",
@@ -504,6 +505,7 @@ export const EXPERIENCE: Job[] = [
     org: "Orems Cybernetics",
     loc: "Lagos, Nigeria",
     rl: "Lead / Founding Engineer",
+    tag: "contract",
     points: [
       "Led engineering for a mobile-first e-commerce and escrow platform.",
       "Owned technical direction, architecture, and hands-on development end to end.",
@@ -515,6 +517,7 @@ export const EXPERIENCE: Job[] = [
     org: "Bloom",
     loc: "Lagos, Nigeria",
     rl: "Founding Engineer & Mobile Developer",
+    tag: "contract",
     points: [
       "Crafted the core mobile commerce experience across the full development lifecycle.",
       "Translated product requirements into clean, performant features.",
@@ -614,14 +617,14 @@ export const EDUCATION: { w: string; h4: string; d: string; n?: string }[] = [
   {
     w: "2026 — 2029 · In progress",
     h4: "African Leadership University",
-    d: "BSc — Software Engineering / AI & Machine Learning · Kigali",
+    d: "BSc — Software Engineering, Machine Learning specialization · Kigali",
     n: "Grant-funded admission · came to ALU to do hard things.",
   },
   {
     w: "2023 — 2025",
     h4: "National Institute of Information Technology",
     d: "Professional Diploma — Full-Stack Software Engineering · Lagos",
-    n: "3.5 GPA · led the project team to 2nd place in a nationwide innovation hackathon, at 17.",
+    n: "First Class · 3.5 / 4.0 GPA · led the project team to 2nd place in a nationwide innovation hackathon, at 17.",
   },
   { w: "2025", h4: "ALX", d: "Professional Certificate — Back-End Software Engineering" },
   { w: "2020 — 2023", h4: "Thames Valley College International", d: "High School Diploma — Science · Lagos" },

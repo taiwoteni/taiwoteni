@@ -4,7 +4,7 @@ import { ArrowExternal, ArrowRight, LockKeyhole } from "@/components/Svg";
 import { StackGlyphIcon, StackNetwork } from "@/components/site/StackGlyphs";
 import { EDUCATION, EXPERIENCE, ORGS, STACK, WALKTHROUGHS, WORK, type WorkCard } from "@/lib/home";
 import { JsonLd, homeJsonLd } from "@/lib/seo";
-import { CONTACT_EMAIL, CONTACT_TOPICS, LINKEDIN_URL } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_TOPICS, GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
 
 type CSSVars = React.CSSProperties & Record<`--${string}`, string>;
 
@@ -467,6 +467,9 @@ export default function HomePage() {
                 <a href={LINKEDIN_URL} target="_blank" rel="noopener">
                   teninlanimi-taiwo<span>LinkedIn ↗</span>
                 </a>
+                <a href={GITHUB_URL} target="_blank" rel="noopener">
+                  taiwoteni<span>GitHub ↗</span>
+                </a>
                 <a href="https://www.qobi-copilot.xyz" target="_blank" rel="noopener">
                   qobi-copilot.xyz<span>Product ↗</span>
                 </a>
@@ -539,6 +542,9 @@ export default function HomePage() {
           <div className="r">
             <a href="#work">Work</a>
             <a href="/resume">Résumé</a>
+            <a href={GITHUB_URL} target="_blank" rel="noopener">
+              GitHub ↗
+            </a>
             <a href="#top">Back to top ↑</a>
           </div>
         </div>
