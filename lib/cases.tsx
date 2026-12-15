@@ -12,6 +12,18 @@ export type Phone = { src: string; alt: string; cap: string };
 export type Shot = { src?: string; alt?: string; ph?: ReactNode; wide?: boolean; fit?: boolean };
 export type Fig = { src: string; alt: string; n: string; h4: string; ps: ReactNode[]; reads: ReactNode };
 
+/** "Under the hood": a public repo that rebuilds a product's hardest part, shown as diagram, data model, trade-off. */
+export type Hood = {
+  label: string;
+  h2: ReactNode;
+  intro: ReactNode[];
+  /** The main write path, as ordered steps inside one boundary (e.g. one database transaction). */
+  flow: { cap: string; steps: { b: string; span: string }[]; end: string };
+  model: { name: string; rule: ReactNode }[];
+  tradeoff: { h4: ReactNode; ps: ReactNode[]; stats: Kpi[] };
+  repo: { label: string; href: string; note: ReactNode };
+};
+
 export type Block =
   | { kind: "phones"; label?: string; items: Phone[] }
   | { kind: "gallery"; label?: string; shots: Shot[] }
@@ -24,7 +36,8 @@ export type Section =
   | { kind: "resp"; label: string; h2: ReactNode; items: Resp[] }
   | { kind: "stack"; label: string; h2: ReactNode; cols: StackCol[] }
   | { kind: "sat"; label: string; quote: ReactNode; avatar: string; by: string; role: string }
-  | { kind: "screens"; label: string; h2: ReactNode; h2Mb?: number; intro?: ReactNode; blocks: Block[] };
+  | { kind: "screens"; label: string; h2: ReactNode; h2Mb?: number; intro?: ReactNode; blocks: Block[] }
+  | ({ kind: "hood" } & Hood);
 
 export type CaseStudy = {
   slug: string;
@@ -191,6 +204,70 @@ export const CASES: Record<string, CaseStudy> = {
             span: "The internal admin site (order verification, driver dispatch, dispute resolution) is confidential and can't be shared publicly. Available to walk through in conversation.",
           },
         ],
+      },
+      {
+        kind: "hood",
+        label: "06 — Under the hood",
+        h2: "The hard part, rebuilt in the open.",
+        intro: [
+          <>
+            Troco&apos;s code is confidential, so here is the next best thing. <b>ledger-escrow</b> is an open-source
+            ledger and escrow service I wrote from scratch to show how I approach the problems at the centre of a
+            product like Troco: retried payments, two requests spending one balance, and money that has to be
+            explained months later. Same kind of problem, new code. Nothing in it comes from Troco.
+          </>,
+        ],
+        flow: {
+          cap: "One PostgreSQL transaction per request",
+          steps: [
+            { b: "Claim the idempotency key", span: "A retried request gets the stored answer, not a second payment." },
+            { b: "Lock the escrow", span: "Two actions on one escrow can't both win." },
+            { b: "Lock accounts in id order", span: "Every writer locks in the same order, so nothing deadlocks." },
+            { b: "Check balances", span: "Under the lock, so the number can't change underneath." },
+            { b: "Append balanced entries", span: "Debits equal credits, checked again by the database at commit." },
+            { b: "Record the transition", span: "The state change and its outbox event, written together." },
+          ],
+          end: "Commit: all of it, or none of it",
+        },
+        model: [
+          {
+            name: "journal",
+            rule: "Append-only. Every transaction balances, and a trigger refuses to commit one that doesn't.",
+          },
+          {
+            name: "accounts",
+            rule: "A cached balance that never goes negative, checked every night against the journal.",
+          },
+          {
+            name: "escrows + transitions",
+            rule: "Seven states, one row per change, each linked to the money it moved.",
+          },
+          { name: "idempotency_keys", rule: "One row per key, claimed in the same transaction as the write." },
+          { name: "outbox_events", rule: "Written with the change it describes; relayed only after it commits." },
+          { name: "reconciliation_runs", rule: "A nightly snapshot that flags any drift between balance and journal." },
+        ],
+        tradeoff: {
+          h4: "Row locks over serializable isolation.",
+          ps: [
+            <>
+              Locking every account a payment touches means busy accounts queue. Serializable isolation avoids the
+              queue, but every caller then needs a retry loop, and retries spike exactly when one account is busy.
+            </>,
+            <>
+              I chose the queue: <b>no retries, no deadlocks, and correctness that doesn&apos;t depend on load.</b>{" "}
+              Under 10,000 concurrent transfers, 1,000 of them retried, there were zero double payments and zero drift.
+            </>,
+          ],
+          stats: [
+            { v: <b>1,592</b>, l: "transfers per second, spread over 100 accounts" },
+            { v: <b>462</b>, l: "transfers per second when every one hits the same two accounts" },
+          ],
+        },
+        repo: {
+          label: "Read the code on GitHub",
+          href: "https://github.com/taiwoteni/ledger-escrow",
+          note: "Tests, benchmark, decision records and a failure-modes write-up are in the repo.",
+        },
       },
     ],
   },

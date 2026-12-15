@@ -1,6 +1,6 @@
 import CaseEffects from "./CaseEffects";
 import { ArrowExternal, ArrowLeft, ArrowRight, Lock, PlatformGlyph } from "@/components/Svg";
-import { nextCase, type Block, type CaseStudy as Case, type Section, type Shot } from "@/lib/cases";
+import { nextCase, type Block, type CaseStudy as Case, type Hood, type Section, type Shot } from "@/lib/cases";
 
 export default function CaseStudy({ data }: { data: Case }) {
   const year = new Date().getFullYear();
@@ -205,6 +205,8 @@ function CaseSection({ section: s }: { section: Section }) {
             ))}
           </>
         ) : null}
+
+        {s.kind === "hood" ? <HoodBody hood={s} /> : null}
       </div>
     </section>
   );
@@ -278,4 +280,68 @@ function ScreenBlock({ block: b }: { block: Block }) {
         </div>
       );
   }
+}
+
+function HoodBody({ hood: h }: { hood: Hood }) {
+  return (
+    <>
+      <h2 style={H2_MB}>{h.h2}</h2>
+      <div className="hood-intro">
+        {h.intro.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+      </div>
+
+      <div className="sub-label">The write path</div>
+      <div className="hood-flow">
+        <div className="hood-cap">{h.flow.cap}</div>
+        <ol className="hood-steps">
+          {h.flow.steps.map((step, i) => (
+            <li key={step.b}>
+              <span className="n">{String(i + 1).padStart(2, "0")}</span>
+              <b>{step.b}</b>
+              <span>{step.span}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="hood-end">{h.flow.end}</div>
+      </div>
+
+      <div className="sub-label">The data model</div>
+      <dl className="hood-model">
+        {h.model.map((row) => (
+          <div className="row" key={row.name}>
+            <dt>{row.name}</dt>
+            <dd>{row.rule}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="sub-label">The hardest trade-off</div>
+      <div className="hood-trade">
+        <div className="hood-trade-body">
+          <h4>{h.tradeoff.h4}</h4>
+          {h.tradeoff.ps.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
+        <div className="hood-stats">
+          {h.tradeoff.stats.map((k, i) => (
+            <div className="kpi" key={i}>
+              <div className="v">{k.v}</div>
+              <div className="l">{k.l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="hood-repo">
+        <a href={h.repo.href} target="_blank" rel="noopener">
+          {h.repo.label}
+          <ArrowExternal />
+        </a>
+        <span>{h.repo.note}</span>
+      </div>
+    </>
+  );
 }
