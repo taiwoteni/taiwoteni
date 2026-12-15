@@ -292,7 +292,7 @@ function HoodBody({ hood: h }: { hood: Hood }) {
         ))}
       </div>
 
-      <div className="sub-label">The write path</div>
+      <div className="sub-label">{h.flow.label ?? "The write path"}</div>
       <div className="hood-flow">
         <div className="hood-cap">{h.flow.cap}</div>
         <ol className="hood-steps">
@@ -307,7 +307,7 @@ function HoodBody({ hood: h }: { hood: Hood }) {
         <div className="hood-end">{h.flow.end}</div>
       </div>
 
-      <div className="sub-label">The data model</div>
+      <div className="sub-label">{h.modelLabel ?? "The data model"}</div>
       <dl className="hood-model">
         {h.model.map((row) => (
           <div className="row" key={row.name}>

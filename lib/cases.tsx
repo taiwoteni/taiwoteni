@@ -17,8 +17,10 @@ export type Hood = {
   label: string;
   h2: ReactNode;
   intro: ReactNode[];
-  /** The main write path, as ordered steps inside one boundary (e.g. one database transaction). */
-  flow: { cap: string; steps: { b: string; span: string }[]; end: string };
+  /** The main path, as six ordered steps inside one boundary (e.g. one database transaction). */
+  flow: { label?: string; cap: string; steps: { b: string; span: string }[]; end: string };
+  /** Defaults to "The data model". */
+  modelLabel?: string;
   model: { name: string; rule: ReactNode }[];
   tradeoff: { h4: ReactNode; ps: ReactNode[]; stats: Kpi[] };
   repo: { label: string; href: string; note: ReactNode };
@@ -695,6 +697,76 @@ export const CASES: Record<string, CaseStudy> = {
             ],
           },
         ],
+      },
+      {
+        kind: "hood",
+        label: "06 — Under the hood",
+        h2: "The forecast, rebuilt in the open.",
+        intro: [
+          <>
+            Khove&apos;s Delivery screen answers &ldquo;when will this land?&rdquo; from GitHub merges.{" "}
+            <b>delivery-forecast</b> is a public, standalone tool I wrote from scratch to answer the same question
+            better: with a range and a stated confidence instead of one date, and with a test of how often that
+            confidence holds.
+          </>,
+          <>
+            It runs on any CSV of completion dates, or on a public repository&apos;s merged pull requests. Its backtest
+            replays the forecast at past dates on 20 public repositories chosen by a fixed rule.{" "}
+            <b>The P85 date was met 76% of the time, not the 85% it promises,</b> and the README says so, along with
+            why.
+          </>,
+        ],
+        flow: {
+          label: "How a forecast is made",
+          cap: "No server, no database: a pure function of the dates",
+          steps: [
+            { b: "Read the dates", span: "Every bad row listed by line. Nothing is guessed." },
+            { b: "Cut whole weeks", span: "Counted back from today, with quiet weeks kept, so speed isn't overstated." },
+            { b: "Draw a past week", span: "Its finished items come off the work left; with growth, its new ones go on." },
+            { b: "Repeat 10,000 times", span: "Seeded, so the same input gives the same forecast every time." },
+            { b: "Read the percentiles", span: "P50, P85, P95: the days by which that share of futures had finished." },
+            { b: "Score it on the past", span: "The backtest stands at earlier dates and checks what really happened." },
+          ],
+          end: "Output: three dates, a probability curve, and one self-contained HTML report",
+        },
+        modelLabel: "What it works with",
+        model: [
+          {
+            name: "work item",
+            rule: "Two dates. An item still open has a created date and no completed one, and counts as new work arriving.",
+          },
+          { name: "week", rule: "Exactly seven days, counted back from the forecast date, so there's never a partial week." },
+          { name: "trial", rule: "One simulated future, drawn from real past weeks rather than a fitted curve." },
+          { name: "backtest case", rule: "A forecast made at a past date, scored met or missed against what happened next." },
+          {
+            name: "corpus snapshot",
+            rule: "20 public repositories chosen by a rule fixed before any result. Merge timestamps only, no names.",
+          },
+        ],
+        tradeoff: {
+          h4: "Keeping scope growth, and saying it's unproven.",
+          ps: [
+            <>
+              Real backlogs grow while you work on them, and a forecast that ignores that is too early. But public pull
+              requests can&apos;t show whether a growth forecast was right: they don&apos;t record which backlog they
+              belonged to, or when it was done.
+            </>,
+            <>
+              Dropping the feature would have made the tool worse; claiming it worked would have been untrue. I kept
+              it, <b>proved it on synthetic backlogs where the real finish is known,</b> and wrote in the README that it
+              isn&apos;t validated on real projects.
+            </>,
+          ],
+          stats: [
+            { v: <b>84%</b>, l: "of P85 dates met with growth modelled, on 80 synthetic backlogs" },
+            { v: <b>28%</b>, l: "met on the same backlogs with growth left out" },
+          ],
+        },
+        repo: {
+          label: "Read the code on GitHub",
+          href: "https://github.com/taiwoteni/delivery-forecast",
+          note: "Tests, the full backtest tables, decision records and a failure-modes write-up are in the repo.",
+        },
       },
     ],
   },
