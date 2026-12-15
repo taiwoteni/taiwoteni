@@ -700,7 +700,79 @@ export const CASES: Record<string, CaseStudy> = {
       },
       {
         kind: "hood",
-        label: "06 — Under the hood",
+        label: "06 — Under the hood: the router",
+        h2: "The router, rebuilt in the open.",
+        intro: [
+          <>
+            Khove sends simple asks to a fast model and hard ones to a stronger one, and shows every tool call it made.{" "}
+            <b>llm-router</b> is a public, standalone library and CLI I wrote from scratch around the same two ideas,
+            plus a way to measure what routing costs in quality: every call traced with its tokens and cost, and any
+            stored task replayable on another model.
+          </>,
+          <>
+            On a 32-case suite, <b>routing cost 25% of always using Claude Opus 5.5, and both passed all 32.</b> The
+            README also says what that number can&apos;t show: the suite was too easy to catch a cheap model being
+            quietly wrong, and one grading bug was fixed after the run.
+          </>,
+        ],
+        flow: {
+          label: "How a task is routed",
+          cap: "One task, from the rules to the answer; every step is a span in the trace",
+          steps: [
+            { b: "Match a rule", span: "Tags, tools and input size pick the starting model. Rules live in config, not code." },
+            { b: "Fit the budget", span: "A latency target or the per-task cap can move it down a tier, never up." },
+            { b: "Run the tools", span: "Each tool input is checked against its schema before the tool runs." },
+            { b: "Retry, then fall back", span: "Rate limits wait and retry; an outage or a refusal moves the conversation on." },
+            { b: "Check the answer", span: "A cheap check that needs no right answer: it parses, or it ends with a number." },
+            { b: "Escalate once", span: "A failed check runs the task again one tier up, if the budget allows." },
+          ],
+          end: "Output: the answer, the model that gave it, and its tokens, cost and time",
+        },
+        modelLabel: "What it records",
+        model: [
+          { name: "run", rule: "One per command, such as an eval or a replay. A replay points back at the run it replays." },
+          {
+            name: "span",
+            rule: "Task, then attempt, then each model call and tool call. Written once, when it ends, and never changed.",
+          },
+          {
+            name: "model call",
+            rule: "Every try is its own span, failures included, with four kinds of token and its cost in dollars.",
+          },
+          {
+            name: "masked content",
+            rule: "Keys, tokens, emails and card numbers become [redacted] before anything is written.",
+          },
+          { name: "replay", rule: "A stored task run again on another model, with the recorded tool results, and diffed." },
+        ],
+        tradeoff: {
+          h4: "Checks that need no answer, and a test that admits it.",
+          ps: [
+            <>
+              The router can only judge an answer with checks that need no right answer: it parses, it matches a
+              schema, it ends with a number. So a cheap model that is confidently wrong, in the right format, goes
+              straight through.
+            </>,
+            <>
+              I kept that limit rather than tune the rules to the test, and <b>made the eval measure it.</b> On the
+              sample suite it never happened: Haiku got all 24 of its cases right. So the suite was too easy to show the
+              risk, and the README says so.
+            </>,
+          ],
+          stats: [
+            { v: <b>25%</b>, l: "of the cost of always using Claude Opus 5.5, on 32 cases" },
+            { v: <b>32/32</b>, l: "passed on both sides, after one grading bug was fixed and disclosed" },
+          ],
+        },
+        repo: {
+          label: "Read the code on GitHub",
+          href: "https://github.com/taiwoteni/llm-router",
+          note: "Tests, the benchmark report, decision records and a failure-modes write-up are in the repo.",
+        },
+      },
+      {
+        kind: "hood",
+        label: "07 — Under the hood: the forecast",
         h2: "The forecast, rebuilt in the open.",
         intro: [
           <>
