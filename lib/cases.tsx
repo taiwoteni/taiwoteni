@@ -1230,6 +1230,92 @@ export const CASES: Record<string, CaseStudy> = {
           },
         ],
       },
+      {
+        kind: "hood",
+        label: "06 — Under the hood",
+        h2: "The plumbing, rebuilt in the open.",
+        intro: [
+          <>
+            Orems&apos; code is confidential, so here is the next best thing. <b>webhook-delivery</b> is an open-source
+            service I wrote from scratch to show how I approach a problem under automated order and settlement
+            workflows: telling other systems what happened, reliably, when some of them are down. Same kind of problem,
+            new code. Nothing in it comes from Orems.
+          </>,
+          <>
+            With one receiver that never answers and nine healthy ones, at 400 deliveries a second,{" "}
+            <b>p99 latency to the healthy nine stayed at 70 ms, and all of their deliveries arrived.</b> The benchmark
+            also caught two lock bugs in my own code that cut ingest to under 5 events a second. Both are fixed and
+            written up in the repo.
+          </>,
+        ],
+        flow: {
+          label: "How one event is delivered",
+          cap: "From one ingest call to a signed request, for each endpoint",
+          steps: [
+            {
+              b: "Ingest in one statement",
+              span: "The event, a delivery per subscribed endpoint and their sequence numbers, written together.",
+            },
+            { b: "Take turns", span: "The worker goes round the endpoints with work due, so no receiver jumps the queue." },
+            {
+              b: "Ask the limits",
+              span: "Circuit closed, tokens left, under 8 in flight? If not, that endpoint waits and the rest go on.",
+            },
+            { b: "Sign and send", span: "With the endpoint's own secret and a timestamp, per the Standard Webhooks spec." },
+            { b: "Log the attempt", span: "Status, latency and response, for every try, failures included." },
+            {
+              b: "Retry, then stop",
+              span: "Backoff with jitter. After the last attempt it goes to the dead-letter queue, ready to replay.",
+            },
+          ],
+          end: "Output: a 2xx from the receiver, or a dead letter you can replay",
+        },
+        model: [
+          { name: "endpoints + secrets", rule: "Each endpoint signs with its own secret, encrypted at rest." },
+          {
+            name: "events",
+            rule: "Stored once per idempotency key, so a retried ingest isn't sent out twice.",
+          },
+          {
+            name: "endpoint_counters",
+            rule: "Hand out each endpoint's sequence numbers in commit order, with no gaps.",
+          },
+          {
+            name: "deliveries",
+            rule: "The queue and the log in one row: state, next attempt time, and the lease of the worker sending it.",
+          },
+          { name: "attempts", rule: "One row per request sent, kept after the delivery succeeds or dies." },
+          {
+            name: "breaker + bucket",
+            rule: "Kept in Redis on Redis time, so every worker sees one state and worker clocks don't matter.",
+          },
+        ],
+        tradeoff: {
+          h4: "A cap per receiver, over one shared pool.",
+          ps: [
+            <>
+              One shared pool keeps every worker busy, and a circuit breaker looks like enough. But a receiver that
+              hangs only fails by timing out, so it can fill the pool before the breaker trips, and every other
+              receiver waits behind it.
+            </>,
+            <>
+              So each receiver gets at most 8 requests in flight, even when workers sit idle. A burst to one receiver
+              drains more slowly; in return, <b>one receiver that never answers can&apos;t slow the other nine.</b> With
+              the cap and breaker off, the same run reached 44.9 s at p99, and 72% of healthy deliveries hadn&apos;t
+              arrived.
+            </>,
+          ],
+          stats: [
+            { v: <b>70 ms</b>, l: "p99 to nine healthy receivers while a tenth never answers" },
+            { v: <b>44.9 s</b>, l: "p99 in the same run with the isolation turned off" },
+          ],
+        },
+        repo: {
+          label: "Read the code on GitHub",
+          href: "https://github.com/taiwoteni/webhook-delivery",
+          note: "Tests, the benchmark, a verification snippet for receivers, decision records and a failure-modes write-up are in the repo.",
+        },
+      },
     ],
   },
 
