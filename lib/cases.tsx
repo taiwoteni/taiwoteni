@@ -1573,6 +1573,101 @@ export const CASES: Record<string, CaseStudy> = {
           },
         ],
       },
+      {
+        kind: "hood",
+        label: "06 — Under the hood",
+        h2: "The sync, rebuilt in the open.",
+        intro: [
+          <>
+            Star Taskz keeps tasks in shared workspaces and in sync with four other tools. <b>outbox-sync</b> is an
+            open-source Flutter package I wrote from scratch for the hardest part of keeping tasks in sync: a task
+            list that works with no connection, and catches up when one comes back without losing an edit or applying
+            one twice.
+          </>,
+          <>
+            It is published on pub.dev, with a reference server and a demo of two devices side by side.{" "}
+            <b>All 32 cases in its conflict matrix pass,</b> and 80 seeded runs with lost answers, duplicate deliveries
+            and late replays check that every edit lands exactly once, in order.
+          </>,
+        ],
+        flow: {
+          label: "How one offline edit reaches every device",
+          cap: "From a tap with no signal to the same task on every phone",
+          steps: [
+            {
+              b: "Save on the phone",
+              span: "The task and an outbox entry, in one local transaction. The app never waits on the network.",
+            },
+            {
+              b: "Push in order",
+              span: "Oldest first, each edit with its own id and the server version it was made against.",
+            },
+            {
+              b: "Check on the server",
+              span: "Applied only if the task is still at that version. An id seen before is answered as a duplicate.",
+            },
+            {
+              b: "Settle a race",
+              span: "Changes to different fields are merged. On a clash the server's value stays and yours is shown. A delete wins.",
+            },
+            { b: "Pull since the cursor", span: "Every change after the last version this phone saw, from one server sequence." },
+            {
+              b: "Resync if too far behind",
+              span: "A phone offline longer than deletes are kept gets a full copy instead of a gap.",
+            },
+          ],
+          end: "Output: the same tasks on every device, no device clock consulted",
+        },
+        modelLabel: "The data model, phone and server",
+        model: [
+          {
+            name: "outbox_sync_records",
+            rule: "On the phone: what the app reads, plus the server's last copy, the common base a field merge needs.",
+          },
+          {
+            name: "outbox_sync_outbox",
+            rule: "On the phone: every edit in the order it was made, until the server answers. Never squashed into one.",
+          },
+          { name: "outbox_sync_meta", rule: "On the phone: the pull cursor, the last server version this phone has seen." },
+          {
+            name: "sync_records",
+            rule: "On the server: one row per record, its version drawn from a single sequence. A delete leaves a tombstone.",
+          },
+          {
+            name: "sync_applied",
+            rule: "On the server: every edit id applied, so a retry after a lost answer is never applied twice.",
+          },
+          {
+            name: "sync_state",
+            rule: "On the server: how far old tombstones have been pruned. A cursor older than that gets a full resync.",
+          },
+        ],
+        tradeoff: {
+          h4: "One lock per push, over concurrent writes.",
+          ps: [
+            <>
+              A phone pulls everything after the last version it saw, so versions have to commit in the order they
+              were drawn. In Postgres they don&apos;t: version 11 can commit before 10, and a phone that sees 11 moves
+              past 10 for good.
+            </>,
+            <>
+              So every push holds one lock until it commits. Writes from all devices are applied one at a time; in
+              return, <b>no device can skip a change.</b> With the lock removed, the concurrency test failed on 3 of 3
+              runs. It had passed before only because the database driver&apos;s pool defaults to one connection, which
+              hid the race.
+            </>,
+          ],
+          stats: [
+            { v: <b>32 / 32</b>, l: "conflict cases pass, every expected result written out by hand" },
+            { v: <b>6.1 s</b>, l: "to sync 10,000 edits queued offline, after reconnecting" },
+          ],
+        },
+        repo: {
+          label: "Read the code on GitHub",
+          href: "https://github.com/taiwoteni/outbox-sync",
+          note: "Published on pub.dev as outbox_sync. Tests, the conflict matrix, the benchmark, decision records, a failure-modes write-up and the two-device demo are in the repo.",
+        },
+      },
     ],
   },
 
